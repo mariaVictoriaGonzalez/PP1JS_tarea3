@@ -405,7 +405,12 @@ let user_id_buscado = Number(prompt("Ingrese el ID del usuario:"));
 
 let usuario = users.find((user) => user.id === user_id_buscado);
 
-console.log(usuario);
+if (usuario) {
+    console.log(usuario);
+} else {
+    console.error("ERROR: usuario no encontrado.")
+}
+
 
 const cont_genero = users.reduce((acc, user) => {
   const genero = user.gender;
